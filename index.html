@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehrli arzular dünyası ❤️</title>
+
+<style>
+:root {
+ --wine:#702437;
+ --red:#a83b50;
+ --gold:#d9b878;
+ --cream:#fff5e8;
+ --dark:#27151b;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:var(--cream);
+ text-align:center;
+ background:
+ radial-gradient(circle at 10% 10%,#63303a 0,transparent 35%),
+ radial-gradient(circle at 90% 80%,#31443a 0,transparent 40%),
+ linear-gradient(135deg,#17251f,#30151e,#17251f);
+ overflow-x:hidden;
+}
+
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ z-index:10;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.decoration{
+ position:fixed;
+ font-size:35px;
+ opacity:.7;
+ z-index:1;
+ pointer-events:none;
+}
+.d1{top:15px;left:15px}
+.d2{top:15px;right:15px}
+.d3{bottom:15px;left:15px}
+.d4{bottom:15px;right:15px}
+
+main{
+ position:relative;
+ z-index:2;
+ width:min(100%,1050px);
+ margin:auto;
+ padding:55px 18px;
+}
+
+.hero{
+ min-height:85vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.ornament{font-size:65px;margin-bottom:15px}
+
+h1{
+ color:#f2d69d;
+ font-size:clamp(30px,6vw,49px);
+ margin:15px 0;
+}
+
+.subtitle{
+ font-size:18px;
+ line-height:1.8;
+ max-width:600px;
+ color:#f4e5d6;
+}
+
+.gold-line{
+ width:100px;
+ height:1px;
+ background:var(--gold);
+ margin:25px auto;
+}
+
+.btn{
+ padding:14px 28px;
+ border:1px solid var(--gold);
+ border-radius:35px;
+ color:white;
+ background:linear-gradient(135deg,#a43a50,#682235);
+ font:17px Georgia,serif;
+ cursor:pointer;
+ transition:.3s;
+ margin:8px;
+}
+
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0005}
+
+#gallery{display:none}
+
+.gallery-head{margin-bottom:30px}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+ gap:19px;
+ margin:35px 0;
+}
+
+.card{
+ --card-color:#8d3347;
+ position:relative;
+ min-height:215px;
+ padding:22px 12px;
+ border:3px double var(--gold);
+ border-radius:18px;
+ background:linear-gradient(145deg,var(--card-color),#351a27);
+ color:white;
+ cursor:pointer;
+ box-shadow:0 8px 22px #0005;
+ transition:.3s;
+ overflow:hidden;
+ font-family:Georgia,serif;
+}
+
+.card:hover:not(:disabled){
+ transform:translateY(-7px) rotate(-1deg);
+ box-shadow:0 12px 25px #d9b87844;
+}
+
+.card:disabled{cursor:default;opacity:.35}
+
+.card.chosen{
+ opacity:1;
+ border-color:#ffe9ac;
+ box-shadow:0 0 20px #e7ca8b88;
+ transform:scale(1.03);
+}
+
+.card-symbol{
+ display:block;
+ font-size:47px;
+ margin:8px 0 14px;
+}
+
+.card-name{
+ display:block;
+ font-size:18px;
+ font-weight:bold;
+}
+
+.card-label{
+ display:block;
+ font-family:Arial,sans-serif;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:18px;
+ color:#ffe9c5;
+}
+
+.card-number{
+ position:absolute;
+ top:9px;
+ left:12px;
+ font-size:11px;
+ opacity:.7;
+}
+
+.card-actions{
+ margin-top:10px;
+}
+
+#letter{
+ display:none;
+ position:relative;
+ max-width:650px;
+ margin:35px auto;
+ padding:35px 25px;
+ border:2px solid var(--gold);
+ border-radius:20px;
+ color:#542637;
+ background:var(--cream);
+ box-shadow:0 15px 40px #0007;
+ animation:open .7s ease;
+}
+
+@keyframes open{
+ from{opacity:0;transform:scale(.85) translateY(20px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+#letter h2{color:#982f48;font-size:27px}
+#letter p{font-size:18px;line-height:1.9;white-space:pre-wrap}
+#letter .quote{font-style:italic;color:#9b6b4c}
+#letter .author{font-weight:bold;color:#8b334a}
+
+#ownerPanel{
+ display:none;
+ background:#fff5e8;
+ color:#4c2632;
+ padding:20px;
+ border:1px solid var(--gold);
+ border-radius:15px;
+ margin:25px auto;
+ max-width:650px;
+}
+
+#ownerPanel h3{color:#8c3048}
+
+input,textarea{
+ display:block;
+ width:100%;
+ margin:10px 0;
+ padding:12px;
+ border:1px solid #c9a77c;
+ border-radius:8px;
+ font:15px Arial,sans-serif;
+ background:white;
+ color:#39232a;
+}
+
+textarea{min-height:110px;resize:vertical}
+
+.owner-tools{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:15px 0;
+}
+
+.owner-note{font-size:13px;color:#795b54}
+
+footer{
+ padding:25px;
+ color:#d8c4a2;
+ font-size:13px;
+ position:relative;
+ z-index:2;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:500px){
+ main{padding:35px 13px}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{min-height:190px;padding:16px 7px}
+ .card-symbol{font-size:40px}
+ .card-name{font-size:15px}
+ #letter{padding:25px 17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">🎄</div>
+<div class="decoration d2">✨</div>
+<div class="decoration d3">🎁</div>
+<div class="decoration d4">⭐</div>
+
+<main>
+
+<section class="hero" id="welcome">
+ <div class="ornament">🎄✨</div>
+ <h1>Sehrli arzular dünyasına xoş gəlmisiniz!</h1>
+ <div class="gold-line"></div>
+ <p class="subtitle">
+  Sənin üçün kiçik bir sürpriz hazırlamışam...
+  <br><br>
+  Hər kartın içində səni gözləyən kiçik bir möcüzə var.
+  <br><br>
+  <b>Bu dəfə yalnız bir kart seçə bilərsən.</b>
+ </p>
+ <button class="btn" onclick="start()">Sehr başlasın ✨</button>
+</section>
+
+<section id="gallery">
+ <div class="gallery-head">
+  <div class="ornament">💌</div>
+  <h1>Ürəyinin səsini dinlə...</h1>
+  <p class="subtitle" id="instruction">
+   Kartlardan birini seç. Bəlkə də axtardığın arzu məhz onun içindədir.
+  </p>
+  <div class="gold-line"></div>
+ </div>
+
+ <div id="ownerPanel">
+  <h3>✨ Kartların idarəetmə paneli</h3>
+  <p>Buradan kartları istədiyin kimi redaktə edə bilərsən.</p>
+  <div class="owner-tools">
+   <button class="btn" onclick="addCard()">+ Yeni kart</button>
+   <button class="btn" onclick="resetVisitorChoice()">Seçim yaddaşını sıfırla</button>
+  </div>
+  <p class="owner-note">
+   Dəyişikliklər bu kompüterin brauzerində yadda saxlanılır.
+  </p>
+ </div>
+
+ <div class="gallery" id="cards"></div>
+
+ <div id="letter">
+  <div style="font-size:40px">💌</div>
+  <h2 id="letterTitle"></h2>
+  <p class="quote" id="letterQuote"></p>
+  <p id="letterMessage"></p>
+  <p class="author" id="letterAuthor"></p>
+  <div id="editControls" class="hidden">
+   <button class="btn" onclick="editCard()">✏️ Redaktə et</button>
+   <button class="btn" onclick="closeLetter()">Bağla</button>
+  </div>
+ </div>
+
+ <p id="finishText"></p>
+</section>
+
+</main>
+
+<footer>Bir az sevgi, bir az sehr, sonsuz arzular... ❤️</footer>
+
+<script>
+
+// OWNER MODE: saytın sonuna ?owner=1 əlavə et.
+const ownerMode = new URLSearchParams(location.search).get("owner")==="1";
+
+const defaultCards = [
+ {name:"Qırmızı lent",symbol:"🎀",color:"#a52d46",quote:"Ən gözəl arzular ürəkdən gəlir.",message:"Yeni ildə sənə elə gözəl günlər arzulayıram ki, hər səhər gülümsəmək üçün bir səbəbin olsun. Həyatın sevgi, xoşbəxtlik və unudulmaz anlarla dolsun.",author:"Sevgi ilə ❤️"},
+ {name:"Sehrli ulduz",symbol:"⭐",color:"#92702e",quote:"Arzularına inan.",message:"Bəzən bir ulduz kifayətdir ki, insana arzularını xatırlatsın. Heç vaxt xəyallarından vaz keçmə. Ən gözəl günlərin hələ qarşıdadır!",author:"Yeni il arzusu"},
+ {name:"Qar dənəsi",symbol:"❄️",color:"#477b88",quote:"Hər kəs özünəməxsusdur.",message:"Həyatına qar dənələri kimi saf, gözəl və özünəməxsus anlar yağsın. Yeni ilin sənə çoxlu xoşbəxtlik gətirsin!",author:"Sənin üçün"},
+ {name:"Şirin peçenye",symbol:"🍪",color:"#96613d",quote:"Həyatın şirin olsun.",message:"Günlərin isti çay, gözəl söhbətlər, səmimi gülüşlər və şirin xatirələrlə dolsun. Hər şey ürəyincə olsun!",author:"Ən xoş arzularla"},
+ {name:"Ay işığı",symbol:"🌙",color:"#51517e",quote:"Qaranlıqda belə parılda.",message:"Ən qaranlıq gecələrdə belə içindəki işığı itirmə. Sənə sakitlik, sevinc və ürəyincə olan bir il arzulayıram.",author:"❤️"},
+ {name:"Hədiyyə",symbol:"🎁",color:"#a64b35",quote:"Ən gözəl hədiyyə xoşbəxtlikdir.",message:"Arzu edirəm ki, bu il gözləmədiyin anda ən gözəl hədiyyələri alasan. Həyat sənə çoxlu xoş sürprizlər hazırlasın!",author:"Yeni ildən sənə"},
+ {name:"Qızılı zəng",symbol:"🔔",color:"#9b7530",quote:"Yeni başlanğıclar.",message:"Yeni ilin zəngləri sənə yeni fürsətlər, gözəl xəbərlər və uğurlu başlanğıclar gətirsin.",author:"Uğurlar!"},
+ {name:"Sehrli şam",symbol:"🕯️",color:"#a45a39",quote:"İşığın heç sönməsin.",message:"Ürəyindəki ümid heç vaxt sönməsin. Hər yeni gün sənə gözəl səbəblər və xoşbəxt anlar gətirsin.",author:"İsti arzularla"},
+ {name:"Qar adamı",symbol:"☃️",color:"#477b91",quote:"Gülüşün bol olsun.",message:"Bu il həyatında daha çox gülüş, daha az kədər olsun. Uşaqlıq sevinci kimi saf xoşbəxtlik səninlə qalsın.",author:"❤️"},
+ {name:"Şam ağacı",symbol:"🎄",color:"#39705a",quote:"Birlik və sevgi.",message:"Evinizdən sevgi, süfrənizdən bərəkət, həyatınızdan xoşbəxtlik əskik olmasın.",author:"Yeni iliniz mübarək!"},
+ {name:"Qızılı açar",symbol:"🗝️",color:"#97752f",quote:"Yeni qapılar açılsın.",message:"Qarşında gözəl fürsətlərin qapıları açılsın. Cəsarətlə addımla və özünə inan.",author:"Uğurlar arzulayıram"},
+ {name:"Çəhrayı qar",symbol:"🌸",color:"#a65d78",quote:"Zəriflik və gözəllik.",message:"Həyatın çəhrayı arzular, gözəl insanlar və unudulmaz anlarla dolsun.",author:"Sevgi ilə"},
+ {name:"Sehrli qutu",symbol:"📦",color:"#76518a",quote:"İçində bir sürpriz var.",message:"Qarşıdakı günlər sənə gözləmədiyin qədər gözəl sürprizlər gətirsin.",author:"Sənin üçün"},
+ {name:"Qırmızı ürək",symbol:"❤️",color:"#a52d46",quote:"Sevgi hər şeydir.",message:"Həyatında səni olduğun kimi sevən, anlayan və dəyər verən insanlar həmişə olsun.",author:"Sevgi ilə"},
+ {name:"Şimal ulduzu",symbol:"🌟",color:"#81652f",quote:"Yolunu heç itirmə.",message:"Hansı yolda olmağından asılı olmayaraq, öz dəyərlərini və arzularını unutma.",author:"İnan özünə"},
+ {name:"Büllur top",symbol:"🔮",color:"#63518a",quote:"Gələcək gözəldir.",message:"Gələcəyin bu gün təsəvvür etdiyindən də gözəl olsun. Hər arzuna bir addım yaxınlaş!",author:"Ən xoş arzularla"},
+ {name:"Qanadlı arzu",symbol:"🕊️",color:"#527d83",quote:"Azad ol və parılda.",message:"Özünü kəşf etdiyin, sevdiyin işlərlə məşğul olduğun, ürəkdən güldüyün bir il olsun.",author:"Sənə görə"},
+ {name:"Qızılı tac",symbol:"👑",color:"#96702e",quote:"Öz dəyərini bil.",message:"Heç vaxt öz dəyərini unutma. Özünə inan, özünü sev və layiq olduğun gözəllikləri qəbul et.",author:"Sən buna layiqsən"},
+ {name:"Sehrli çubuq",symbol:"🪄",color:"#79518a",quote:"Bir az sehr lazımdır.",message:"Bəzən bir az cəsarət, bir az ümid və bir az sehr hər şeyi dəyişə bilər. Gözəl günlərə!",author:"✨"},
+ {name:"Qış çiçəyi",symbol:"🌷",color:"#9d526e",quote:"Hər fəsildə çiçəklə.",message:"Hansı şəraitdə olursan ol, öz gözəlliyini və gücünü qoruyub saxla.",author:"❤️"},
+ {name:"Ulduzlu gecə",symbol:"🌌",color:"#3e557c",quote:"Sonsuz arzular.",message:"Xəyalların səmanın ulduzları qədər çox, onlara çatmaq üçün gücün isə sonsuz olsun.",author:"Yeni il arzusu"},
+ {name:"Qar topası",symbol:"⛄",color:"#497d8b",quote:"Sevincini paylaş.",message:"Ətrafına sevinc saçdığın, özün də sevinc tapdığın bir il yaşa.",author:"Gülümsə!"},
+ {name:"Qızılı lent",symbol:"🎗️",color:"#9b773a",quote:"Hər şey gözəlləşsin.",message:"Hər günün bir əvvəlkindən daha gözəl, hər arzun gerçəyə bir addım daha yaxın olsun.",author:"Səmimi arzularla"},
+ {name:"Yeni üfüq",symbol:"🌅",color:"#a65b43",quote:"Hər son yeni başlanğıcdır.",message:"Köhnə ilin yorğunluğunu geridə qoy, yeni ilə ümidlə və gülümsəyərək başla.",author:"2027 ❤️"}
+];
+
+const STORAGE="magicCardsOwner2027";
+const CHOICE="magicCardsVisitorChoice2027";
+
+let cards = loadCards();
+let selectedCard = -1;
+let currentCard = -1;
+
+function loadCards(){
+ if(ownerMode){
+  try{
+   const saved=localStorage.getItem(STORAGE);
+   if(saved) return JSON.parse(saved);
+  }catch(e){}
+ }
+ return JSON.parse(JSON.stringify(defaultCards));
+}
+
+function saveCards(){
+ if(ownerMode){
+  localStorage.setItem(STORAGE,JSON.stringify(cards));
+  renderCards();
+ }
+}
+
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("gallery").style.display="block";
+
+ if(ownerMode){
+  document.getElementById("ownerPanel").style.display="block";
+  document.getElementById("instruction").textContent=
+   "Bu, sənin idarəetmə rejimindir. Bütün kartları istədiyin qədər aça bilərsən.";
+  selectedCard=-1;
+ }else{
+  const saved=localStorage.getItem(CHOICE);
+
+  if(saved===null){
+   selectedCard=-1;
+  }else{
+   selectedCard=Number(saved);
+   if(!Number.isInteger(selectedCard)||selectedCard<0||selectedCard>=cards.length){
+    selectedCard=-1;
+   }
+  }
+ }
+
+ renderCards();
+}
+
+
+function renderCards(){
+ const container=document.getElementById("cards");
+ container.innerHTML="";
+
+ cards.forEach((card,i)=>{
+  const button=document.createElement("button");
+  button.className="card";
+  button.style.setProperty("--card-color",card.color||"#8d3347");
+
+  if(!ownerMode&&selectedCard!==-1){
+   button.disabled=true;
+   if(i===selectedCard)button.classList.add("chosen");
+  }
+
+  button.innerHTML=`
+   <span class="card-number">${String(i+1).padStart(2,"0")}</span>
+   <span class="card-symbol">${escapeHTML(card.symbol)}</span>
+   <span class="card-name">${escapeHTML(card.name)}</span>
+   <span class="card-label">SƏNİN ARZUN BURADA</span>
+  `;
+
+  button.onclick=()=>openCard(i);
+  container.appendChild(button);
+ });
+
+ if(!ownerMode&&selectedCard!==-1){
+  document.getElementById("finishText").textContent=
+   "Sən artıq öz seçimini etmisən. Bu kiçik sürpriz sənin üçündür. ❤️";
+ }
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function openCard(index){
+ if(!ownerMode){
+  if(selectedCard!==-1)return;
+  selectedCard=index;
+  localStorage.setItem(CHOICE,String(index));
+  renderCards();
+ }
+
+ currentCard=index;
+ const card=cards[index];
+
+ document.getElementById("letterTitle").textContent=card.name;
+ document.getElementById("letterQuote").textContent=card.quote||"";
+ document.getElementById("letterMessage").textContent=card.message;
+ document.getElementById("letterAuthor").textContent=card.author||"";
+
+ document.getElementById("letter").style.display="block";
+ document.getElementById("editControls").classList.toggle("hidden",!ownerMode);
+
+ document.getElementById("letter").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function closeLetter(){
+ document.getElementById("letter").style.display="none";
+}
+
+function editCard(){
+ if(!ownerMode||currentCard<0)return;
+ const card=cards[currentCard];
+
+ const name=prompt("Kartın adı:",card.name);
+ if(name===null)return;
+
+ const message=prompt("Kartın mesajı:",card.message);
+ if(message===null)return;
+
+ const quote=prompt("Kartın üzərindəki qısa fikir:",card.quote||"");
+ if(quote===null)return;
+
+ const author=prompt("İmza:",card.author||"");
+ if(author===null)return;
+
+ cards[currentCard]={...card,name,symbol:card.symbol,message,quote,author};
+ saveCards();
+ openCard(currentCard);
+}
+
+function addCard(){
+ if(!ownerMode)return;
+ const name=prompt("Yeni kartın adı:");
+ if(!name)return;
+ const message=prompt("Kartın mesajı:");
+ if(message===null)return;
+
+ cards.push({
+  name,
+  symbol:"🎄",
+  color:"#8d3347",
+  quote:"",
+  message,
+  author:"Sevgi ilə ❤️"
+ });
+ saveCards();
+}
+
+function deleteCard(index){
+ if(!ownerMode)return;
+ if(!confirm("Bu kartı silmək istəyirsən?"))return;
+ cards.splice(index,1);
+ saveCards();
+ closeLetter();
+}
+
+function resetVisitorChoice(){
+ if(!ownerMode)return;
+ if(confirm("Bu kompüterdəki əvvəlki seçim yaddaşını silmək istəyirsən?")){
+  localStorage.removeItem(CHOICE);
+  alert("Seçim yaddaşı sıfırlandı.");
+ }
+}
+
+// Kartı redaktə etmək və silmək üçün kartın üzərinə iki dəfə basmaq
+document.getElementById("cards").addEventListener("dblclick",function(e){
+ if(!ownerMode)return;
+ const button=e.target.closest(".card");
+ if(!button)return;
+ const index=Array.from(this.children).indexOf(button);
+ if(index>=0&&confirm("Bu kartı silmək istəyirsən?"))deleteCard(index);
+});
+
+// Qar animasiyası
+for(let i=0;i<45;i++){
+ const flake=document.createElement("div");
+ flake.className="snow";
+ flake.textContent="❄";
+ flake.style.left=Math.random()*100+"vw";
+ flake.style.fontSize=(9+Math.random()*17)+"px";
+ flake.style.animationDuration=(6+Math.random()*10)+"s";
+ flake.style.animationDelay=(-Math.random()*15)+"s";
+ document.body.appendChild(flake);
+}
+</script>
+</body>
+</html>
